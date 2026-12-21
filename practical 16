@@ -1,0 +1,97 @@
+
+# Experiment 16
+# Semantic Network and Forward Chaining
+
+# Knowledge Base (Semantic Network)
+knowledge = {
+    "Dog": ["Animal"],
+    "Cat": ["Animal"],
+    "Animal": ["LivingThing"],
+    "Bird": ["Animal"],
+    "Sparrow": ["Bird"]
+}
+
+# Initial facts
+facts = [
+    ("Dog", "is_a", "Animal"),
+    ("Animal", "is_a", "LivingThing"),
+    ("Sparrow", "is_a", "Bird")
+]
+
+# Forward Chaining Algorithm
+def forward_chaining(facts, knowledge):
+    inferred_facts = set(facts)
+
+    changed = True
+
+    while changed:
+        changed = False
+
+        for subject, relation, obj in list(inferred_facts):
+
+            if relation == "is_a":
+                if obj in knowledge:
+                    for new_obj in knowledge[obj]:
+
+                        new_fact = (
+                            subject,
+                            "is_a",
+                            new_obj
+                        )
+
+                        if new_fact not in inferred_facts:
+                            inferred_facts.add(new_fact)
+                            changed = True
+
+    return inferred_facts
+
+
+# Display Semantic Network
+print("Semantic Network:")
+for node, relations in knowledge.items():
+    for relation in relations:
+        print(node, "--is a-->", relation)
+
+# Apply Forward Chaining
+result = forward_chaining(facts, knowledge)
+
+print("\nInitial Facts:")
+for fact in facts:
+    print(fact)
+
+print("\nInferred New Facts:")
+for fact in sorted(result):
+    if fact not in facts:
+        print(fact)
+
+print("\nAll Knowledge:")
+for fact in sorted(result):
+    print(fact)
+
+
+(* Semantic Network:
+Dog --is a--> Animal
+Cat --is a--> Animal
+Animal --is a--> LivingThing
+Bird --is a--> Animal
+Sparrow --is a--> Bird
+
+Initial Facts:
+('Dog', 'is_a', 'Animal')
+('Animal', 'is_a', 'LivingThing')
+('Sparrow', 'is_a', 'Bird')
+
+Inferred New Facts:
+('Dog', 'is_a', 'LivingThing')
+('Sparrow', 'is_a', 'Animal')
+('Sparrow', 'is_a', 'LivingThing')
+
+All Knowledge:
+('Animal', 'is_a', 'LivingThing')
+('Dog', 'is_a', 'Animal')
+('Dog', 'is_a', 'LivingThing')
+('Sparrow', 'is_a', 'Animal')
+('Sparrow', 'is_a', 'Bird')
+('Sparrow', 'is_a', 'LivingThing')
+
+ *)
