@@ -1,0 +1,76 @@
+
+# Experiment 18
+# Rule-Based Expert System for Car Fault Diagnosis
+
+def car_diagnosis():
+
+    print("================================")
+    print("  CAR FAULT DIAGNOSIS EXPERT SYSTEM")
+    print("================================")
+
+    print("\nAnswer the following questions (yes/no):")
+
+    start = input("Does the engine start? ").lower()
+    lights = input("Are the headlights dim? ").lower()
+    clicking = input("Do you hear a clicking sound? ").lower()
+    overheating = input("Is the engine overheating? ").lower()
+    smoke = input("Is black smoke coming from exhaust? ").lower()
+    stopping = input("Does the engine stop immediately? ").lower()
+    brakes = input("Do the brakes make unusual noise? ").lower()
+
+    print("\n========== DIAGNOSIS ==========")
+
+    # Rule 1
+    if start == "no" and lights == "yes":
+        print("Fault: Weak or discharged battery")
+        print("Solution: Check battery and charging system.")
+
+    # Rule 2
+    elif start == "no" and clicking == "yes":
+        print("Fault: Battery or starter motor problem")
+        print("Solution: Inspect battery connections and starter.")
+
+    # Rule 3
+    elif overheating == "yes":
+        print("Fault: Engine cooling system problem")
+        print("Solution: Check coolant level and radiator.")
+
+    # Rule 4
+    elif smoke == "yes":
+        print("Fault: Fuel mixture or combustion problem")
+        print("Solution: Get the air and fuel systems inspected.")
+
+    # Rule 5
+    elif start == "yes" and stopping == "yes":
+        print("Fault: Possible fuel supply problem")
+        print("Solution: Inspect fuel filter and fuel pump.")
+
+    # Rule 6
+    elif brakes == "yes":
+        print("Fault: Possible brake system problem")
+        print("Solution: Have the brake system inspected.")
+
+    else:
+        print("Fault: No matching rule found.")
+        print("Solution: Consult a qualified mechanic.")
+
+    print("\nDiagnosis Completed.")
+
+
+# Main Program
+car_diagnosis()
+
+
+(* ================================
+  CAR FAULT DIAGNOSIS EXPERT SYSTEM
+================================
+
+Answer the following questions (yes/no):
+
+Does the engine start? no
+Are the headlights dim? yes
+Do you hear a clicking sound? no
+Is the engine overheating? no
+Is black smoke coming from exhaust? no
+Does the engine stop immediately? no
+Do the brakes make unusual noise? no *)
