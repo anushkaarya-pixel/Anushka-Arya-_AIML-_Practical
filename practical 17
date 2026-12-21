@@ -1,0 +1,63 @@
+
+# Experiment 17
+# Legal Eligibility Checker using Rule-Based Reasoning
+
+def voting_eligibility(age, registered):
+    if age >= 18 and registered:
+        return "Eligible to Vote"
+    elif age < 18:
+        return "Not Eligible to Vote (Age below 18)"
+    else:
+        return "Not Eligible to Vote (Not registered)"
+
+
+def driving_eligibility(age, test_passed):
+    if age >= 18 and test_passed:
+        return "Eligible for Driving Licence"
+    elif age < 18:
+        return "Not Eligible for Driving Licence (Age below 18)"
+    else:
+        return "Not Eligible (Driving test not passed)"
+
+
+def employment_eligibility(age):
+    if age >= 18:
+        return "Eligible for General Employment"
+    else:
+        return "Not Eligible for General Employment (Age below 18)"
+
+
+# Main Program
+print("===== LEGAL ELIGIBILITY CHECKER =====")
+
+name = input("Enter your name: ")
+age = int(input("Enter your age: "))
+
+registered = input(
+    "Are you registered as a voter? (yes/no): "
+).lower() == "yes"
+
+test_passed = input(
+    "Have you passed the driving test? (yes/no): "
+).lower() == "yes"
+
+print("\n===== ELIGIBILITY RESULTS =====")
+print("Name:", name)
+
+print("Voting Status:",
+      voting_eligibility(age, registered))
+
+print("Driving Status:",
+      driving_eligibility(age, test_passed))
+
+print("Employment Status:",
+      employment_eligibility(age))
+
+print("\nEligibility checking completed.")
+
+
+(* ===== LEGAL ELIGIBILITY CHECKER =====
+Enter your name: Rahul
+Enter your age: 20
+Are you registered as a voter? (yes/no): yes
+Have you passed the driving test? (yes/no): yes *)
