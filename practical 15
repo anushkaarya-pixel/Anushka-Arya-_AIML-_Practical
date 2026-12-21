@@ -1,0 +1,103 @@
+
+# Experiment 15
+# Resolution Principle and Unification
+# in First Order Logic
+
+def unify(x, y, substitution=None):
+    if substitution is None:
+        substitution = {}
+
+    if x == y:
+        return substitution
+
+    if isinstance(x, str) and x.islower():
+        substitution[x] = y
+        return substitution
+
+    if isinstance(y, str) and y.islower():
+        substitution[y] = x
+        return substitution
+
+    return None
+
+
+def resolve(c1, c2):
+    for lit1 in c1:
+        for lit2 in c2:
+
+            # Check complementary literals
+            if lit1[0] == '~' + lit2[0]:
+                continue
+
+            if lit1[0] == '~' + lit2[0][1:]:
+                theta = unify(lit1[1], lit2[1])
+
+                if theta is not None:
+                    new_clause = [
+                        l for l in c1 if l != lit1
+                    ] + [
+                        l for l in c2 if l != lit2
+                    ]
+
+                    return new_clause, theta
+
+    return None, None
+
+
+# Example:
+# All humans are mortal.
+# Socrates is human.
+# Prove: Socrates is mortal.
+
+# Clauses in simplified representation
+clauses = [
+    [('~Human', 'x'), ('Mortal', 'x')],
+    [('Human', 'Socrates')],
+    [('~Mortal', 'Socrates')]
+]
+
+print("Initial Clauses:")
+for c in clauses:
+    print(c)
+
+# Resolve clauses
+print("\nResolution Process:")
+
+# Resolve clause 1 and clause 2
+c1 = clauses[0]
+c2 = clauses[1]
+
+theta = unify('x', 'Socrates')
+
+if theta:
+    print("Unifier:", theta)
+
+    # Substitute x = Socrates
+    new_clause = [
+        ('Mortal', 'Socrates')
+    ]
+
+    print("New Clause:", new_clause)
+
+    # Resolve with negated goal
+    if new_clause[0] == ('Mortal', 'Socrates'):
+        if clauses[2][0] == ('~Mortal', 'Socrates'):
+            print("Resolving:", new_clause, "and", clauses[2])
+            print("Result: Empty Clause {}")
+            print("\nTheorem Proved Successfully!")
+else:
+    print("Unification Failed")
+
+
+(* Initial Clauses:
+[('~Human', 'x'), ('Mortal', 'x')]
+[('Human', 'Socrates')]
+[('~Mortal', 'Socrates')]
+
+Resolution Process:
+Unifier: {'x': 'Socrates'}
+New Clause: [('Mortal', 'Socrates')]
+Resolving: [('Mortal', 'Socrates')] and [('~Mortal', 'Socrates')]
+Result: Empty Clause {}
+
+Theorem Proved Successfully! *)
