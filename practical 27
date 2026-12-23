@@ -1,0 +1,37 @@
+import pandas as pd
+
+# Create student dataset
+data = {
+    'Student': ['A', 'B', 'C', 'D', 'E'],
+    'Attendance': [90, 65, 80, 70, 95],
+    'Internal_Marks': [85, 35, 60, 45, 90]
+}
+
+df = pd.DataFrame(data)
+
+# Function to predict exam performance
+def predict_performance(row):
+    if row['Attendance'] >= 75 and row['Internal_Marks'] >= 40:
+        return 'Pass'
+    else:
+        return 'Fail'
+
+# Apply prediction
+df['Predicted_Result'] = df.apply(
+    predict_performance, axis=1
+)
+
+# Display results
+print("Student Exam Performance Prediction")
+print(df)
+
+
+(* 
+Student Exam Performance Prediction
+
+  Student  Attendance  Internal_Marks Predicted_Result
+0       A          90              85             Pass
+1       B          65              35             Fail
+2       C          80              60             Pass
+3       D          70              45             Fail
+4       E          95              90             Pass *)
