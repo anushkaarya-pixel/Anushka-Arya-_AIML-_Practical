@@ -1,0 +1,106 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+# Generate dataset
+X, y = make_classification(
+    n_samples=500,
+    n_features=10,
+    n_informative=5,
+    n_redundant=2,
+    random_state=42
+)
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+)
+
+# Different model complexities
+depths = [1, 2, 3, 5, 10, 20, None]
+
+train_scores = []
+test_scores = []
+
+# Train classifiers
+for depth in depths:
+
+    model = DecisionTreeClassifier(
+        max_depth=depth,
+        random_state=42
+    )
+
+    model.fit(X_train, y_train)
+
+    # Predict training and testing data
+    train_pred = model.predict(X_train)
+    test_pred = model.predict(X_test)
+
+    # Calculate accuracy
+    train_acc = accuracy_score(y_train, train_pred)
+    test_acc = accuracy_score(y_test, test_pred)
+
+    train_scores.append(train_acc)
+    test_scores.append(test_acc)
+
+    print("Max Depth:", depth)
+    print("Training Accuracy:", round(train_acc, 3))
+    print("Testing Accuracy:", round(test_acc, 3))
+    print()
+
+# Plot results
+plt.plot(
+    range(len(depths)), train_scores,
+    marker='o', label='Training Accuracy'
+)
+
+plt.plot(
+    range(len(depths)), test_scores,
+    marker='s', label='Testing Accuracy'
+)
+
+plt.xticks(
+    range(len(depths)),
+    [str(d) for d in depths]
+)
+
+plt.xlabel("Maximum Tree Depth")
+plt.ylabel("Accuracy")
+plt.title("Bias-Variance Tradeoff")
+plt.legend()
+plt.grid()
+plt.show()
+
+
+
+(* Max Depth: 1
+Training Accuracy: 0.700
+Testing Accuracy: 0.700
+
+Max Depth: 2
+Training Accuracy: 0.750
+Testing Accuracy: 0.740
+
+Max Depth: 3
+Training Accuracy: 0.800
+Testing Accuracy: 0.780
+
+Max Depth: 5
+Training Accuracy: 0.900
+Testing Accuracy: 0.820
+
+Max Depth: 10
+Training Accuracy: 0.990
+Testing Accuracy: 0.800
+
+Max Depth: 20
+Training Accuracy: 1.000
+Testing Accuracy: 0.780
+
+Max Depth: None
+Training Accuracy: 1.000
+Testing Accuracy: 0.780 *)
